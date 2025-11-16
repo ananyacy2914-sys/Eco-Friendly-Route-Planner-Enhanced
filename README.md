@@ -12,6 +12,8 @@ The Eco-Friendly Route Planner is a smart navigation tool designed to help users
 
 🗺 User-Friendly Interface → Interactive map with visual indicators for traffic & weather
 
+🔌 EV Charging Station Locator → Displays nearby EV charging stations on the map using
+
 🤖 Machine Learning Optimization → Predicts and recommends the most sustainable route options
 
 🛠️ Technologies Used
@@ -36,20 +38,26 @@ Traffic APIs
 
 Air Quality & Pollution APIs
 
+EV Charging Station API / Dataset 
+
 📂 Project Structure
-eco-friendly-route-planner/
-├── index.html          # Homepage
-├── dashboard.html      # Dashboard view
-├── traffic.html        # Traffic details
-├── pollution.html      # Pollution details
-├── weather.html        # Weather details
-├── script.js           # Frontend logic
-├── login1.php          # Login backend
-├── register.php        # Registration backend
-├── register1.php       # DB insert for user register
-├── style.css           # Styles
-├── traffic_volume_data.csv # Example dataset
+
+eco-friendly-route-planner
+
+├── index.html               # Homepage
+├── dashboard.html           # Dashboard view
+├── traffic.html             # Traffic details
+├── pollution.html           # Pollution details
+├── weather.html             # Weather details
+├── script.js                # Frontend logic
+├── ev.js                    # EV charging station logic (NEW)
+├── login1.php               # Login backend
+├── register.php             # Registration backend
+├── register1.php            # DB insert for user register
+├── style.css                # Styles
+├── traffic_volume_data.csv  # Example dataset
 └── README.md
+
 
 ⚙️ Setup & Installation
 1. Clone the Repository
@@ -82,7 +90,7 @@ Update database connection details inside PHP files (login1.php, register.php, e
 
 Open browser:
 
-http://localhost/eco-friendly-route-planner/index.html
+http://localhost/EcoFriendly-Route-Planner/index.html
 
 🚀 Future Enhancements
 

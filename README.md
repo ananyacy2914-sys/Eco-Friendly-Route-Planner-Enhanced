@@ -53,10 +53,10 @@ eco-friendly-route-planner/
 
 ⚙️ Setup & Installation
 1. Clone the Repository
-git clone https://github.com/ananyacy2914-sys/eco-friendly-route-planner.git
-cd eco-friendly-route-planner
+   https://github.com/Prarthana23M010/EcoFriendly-Route-Planner.git
+   cd EcoFriendly-Route-Planner
 
-2. Move Project to XAMPP (Windows Example)
+3. Move Project to XAMPP (Windows Example)
 
 Copy the folder into:
 

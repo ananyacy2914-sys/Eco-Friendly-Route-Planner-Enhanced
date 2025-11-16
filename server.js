@@ -1,4 +1,5 @@
 require('dotenv').config(); // This loads .env file automatically
+console.log('Loaded MONGODB_URL:', process.env.MONGODB_URL);
 
 const express = require('express');
 const mongoose = require('mongoose');
@@ -11,10 +12,12 @@ const path = require('path');
 const app = express();
 
 // SAFE MongoDB connection using .env file ONLY!
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-});
+console.log("Attempting connection to:", process.env.MONGODB_URL);
+mongoose.connect(process.env.MONGODB_URL, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('MongoDB Connected'))
+  .catch((err) => console.error("MongoDB Connect Error:", err));
+
+
 
 // User Schema and Model
 const UserSchema = new mongoose.Schema({

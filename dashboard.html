@@ -1,11 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>Login - EcoFriendlyRoutePlanner</title>
+  <link rel="stylesheet" href="style1.css">
 </head>
 <body>
-    <h1>dashboard</h1>
+  <div class="bg-image"></div>
+  <div class="form-container">
+    <div class="container">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <div id="loginMsg"></div>
+      </form>
+      <p>No account? <a href="register.html">Register here</a></p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('loginForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          email: form.email.value,
+          password: form.password.value
+        })
+      });
+      if (res.ok) {
+        window.location.href = "index.html";
+      } else {
+        document.getElementById('loginMsg').innerText = await res.text();
+      }
+    }
+  </script>
 </body>
 </html>

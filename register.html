@@ -2,28 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eco-Friendly Route Planner</title>
+  <title>Register - EcoFriendlyRoutePlanner</title>
   <link rel="stylesheet" href="style1.css">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    .bg-image {
+      background-image: url('bg1.jpg');
+      background-size: cover;
+      background-position: center;
+      position: fixed;
+      height: 100%;
+      width: 100%;
+      z-index: -1;
+      filter: brightness(0.7);
+    }
+    .form-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      max-width: 340px;
+      margin: 50px auto;
+      padding: 30px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px #3333;
+      opacity: 0.98;
+    }
+    .container h2 {
+      color: #226622;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .container input, .container button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #bbb;
+      box-sizing: border-box;
+    }
+    .container button {
+      background: #85c785;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .container button:hover {
+      background: #338833;
+    }
+    .container p {
+      margin-top: 5px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .container a {
+      color: #338833;
+      text-decoration: none;
+    }
+    .container a:hover {
+      text-decoration: underline;
+    }
+    #regMsg {
+      color: #b10000;
+      text-align: center;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+  </style>
 </head>
 <body>
-  <div class="background">
-    <div class="booking-form">
-      <h2>Eco Friendly Route Planner</h2>
-      <form action="register.php" method="post">
-        <label for="name">Name:</label>
-        <input type="text" name="name" id="name" required>
-        
-        <label for="email">Email:</label>
-        <input type="email" name="email" id="email" required>
-        
-        <label for="password">Password:</label>
-        <input type="password" name="password" id="password" required>
-        
+  <div class="bg-image"></div>
+
+  <div class="form-container">
+    <div class="container">
+      <h2>Register</h2>
+      <form id="regForm">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
         <button type="submit">Register</button>
-        <p>Already have an account? <a href="login1.html">Login here</a></p>
+        <div id="regMsg"></div>
       </form>
+      <p>Already have an account? <a href="login1.html">Login here</a></p>
     </div>
   </div>
+
+  <script>
+    document.getElementById('regForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: form.name.value,
+          email: form.email.value,
+          password: form.password.value
+        })
+      });
+      const msg = await res.text();
+      document.getElementById('regMsg').innerText = msg;
+      if (res.ok) {
+        // Wait a second then redirect to login page
+        setTimeout(() => {
+          window.location.href = "login1.html";
+        }, 1000);
+      }
+    }
+  </script>
 </body>
 </html>

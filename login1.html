@@ -2,25 +2,126 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Eco-Friendly Route Planner</title>
+  <title>Login - EcoFriendlyRoutePlanner</title>
   <link rel="stylesheet" href="style1.css">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      position: relative;
+    }
+    .bg-image {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: url('bg1.jpg') no-repeat center center;
+      background-size: cover;
+      filter: brightness(0.68) blur(1px);
+      z-index: -1;
+    }
+    .form-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      max-width: 340px;
+      margin: 40px auto;
+      padding: 32px 24px 24px 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 26px #3334;
+      opacity: 0.97;
+      text-align: center;
+    }
+    h2 {
+      color: #338833;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    input, button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 11px;
+      border-radius: 5px;
+      border: 1px solid #b8ceb8;
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #338833;
+    }
+    button {
+      background: #76c776;
+      color: #fff;
+      border: none;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 6px #3332;
+      transition: background 0.18s;
+    }
+    button:hover {
+      background: #338833;
+    }
+    #loginMsg {
+      color: #c93030;
+      min-height: 22px;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    p {
+      margin-top: 9px;
+      font-size: 15px;
+    }
+    a {
+      color: #338833;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <div class="background">
-    <div class="booking-form">
+  <div class="bg-image"></div>
+  <div class="form-wrapper">
+    <div class="container">
       <h2>Login</h2>
-      <form action="login1.php" method="post">
-        <label for="email">Email:</label>
-        <input type="email" name="email" id="email" required>
-        
-        <label for="password">Password:</label>
-        <input type="password" name="password" id="password" required>
-        
+      <form id="loginForm">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
         <button type="submit">Login</button>
-        <p>Don't have an account? <a href="registration.html">Register here</a></p>
+        <div id="loginMsg"></div>
       </form>
+      <p>No account? <a href="register.html">Register here</a></p>
     </div>
   </div>
+  <script>
+    document.getElementById('loginForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          email: form.email.value,
+          password: form.password.value
+        })
+      });
+      if (res.ok) {
+        window.location.href = "index.html";
+      } else {
+        document.getElementById('loginMsg').innerText = await res.text();
+      }
+    };
+    </script>
 </body>
 </html>
